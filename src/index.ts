@@ -43,12 +43,14 @@ try {
   const expenseRoutes = require('./routes/expenses').default;
   const approvalRoutes = require('./routes/approvals').default;
   const reportRoutes = require('./routes/reports').default;
+  const clockRoutes = require('./routes/clock').default;
 
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1/budgets', budgetRoutes);
   app.use('/api/v1/expenses', expenseRoutes);
   app.use('/api/v1/approvals', approvalRoutes);
   app.use('/api/v1/reports', reportRoutes);
+  app.use('/api/v1/clock', clockRoutes);
 
   logger.info('✅ Core routes loaded successfully');
 } catch (error) {
@@ -101,6 +103,7 @@ const server = app.listen(PORT, () => {
   logger.info(`🚀 BEGS server running on port ${PORT}`);
   logger.info(`📊 Health check: http://localhost:${PORT}/health`);
   logger.info(`📈 Status: http://localhost:${PORT}/status`);
+  logger.info(`🕐 Clock API: http://localhost:${PORT}/api/v1/clock/common`);
 });
 
 // Graceful shutdown
